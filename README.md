@@ -18,13 +18,9 @@ Two [Stylus](https://github.com/openstyles/stylus) userstyles for manapool.com, 
 | Path | Use |
 |------|-----|
 | `styles/` | The userstyles, scoped to `:root` inside `@-moz-document domain("manapool.com")`. |
-| `build.js` | Generator, no dependencies. `npm run check` fetches the live CSS and reports; `npm run build` writes both userstyles. `node build.js --write --from=<dir>` reads saved CSS instead. It also exports its builders for downstream use. |
+| `build.js` | Generator, no dependencies. `npm run check` fetches the live CSS and reports; `npm run build` writes both userstyles. `node build.js --write --from=<dir>` reads saved CSS instead. |
 
 Everything in `styles/` is generated; change `build.js` and rebuild. Rebuild after Mana Pool ships new utility classes, and bump `version` in `package.json` so the userstyle headers pick it up and Stylus offers the update through `@updateURL`.
-
-## Downstream
-
-`mana-pool-handoff`, a separate local repo, imports `build.js` and writes the same rules scoped to `html.dark` and `html.cvd-protan`, for Mana Pool to fold in. Changes to the color logic land here first; rebuild there afterward.
 
 ## What the site already has
 
