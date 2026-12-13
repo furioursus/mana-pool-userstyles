@@ -1,0 +1,20 @@
+{
+  "name": "mana-pool-userstyles",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Stylus userstyles for manapool.com: dark mode and a protanopia-friendly palette",
+  "main": "build.js",
+  "author": "Christopher Kennedy-Nuñez <yo@git.furioursus.dev>",
+  "license": "MIT",
+  "scripts": {
+    "check": "node build.js",
+    "build": "node build.js --write"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/furioursus/mana-pool-userstyles.git"
+  }
+}

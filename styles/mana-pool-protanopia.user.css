@@ -1,0 +1,52 @@
+/* ==UserStyle==
+@name Mana Pool Protanopia
+@namespace furioursus.dev
+@version 0.1.0
+@description Protanopia-friendly success and danger colors for manapool.com
+@author Christopher Kennedy-Nuñez
+@homepageURL https://github.com/furioursus/mana-pool-userstyles
+@supportURL https://github.com/furioursus/mana-pool-userstyles/issues
+@updateURL https://raw.githubusercontent.com/furioursus/mana-pool-userstyles/main/styles/mana-pool-protanopia.user.css
+@license MIT
+==/UserStyle== */
+@-moz-document domain("manapool.com") {
+:root {
+  --cvd-success-hue: 190;
+  --cvd-danger-hue: 30;
+  --cvd-danger-dark-l: 0.08;
+  --cvd-danger-dark-c: 0.05;
+  --color-red-50: oklch(0.943 0.017 var(--cvd-danger-hue));
+  --color-red-100: oklch(0.908 0.04 var(--cvd-danger-hue));
+  --color-red-200: oklch(0.857 0.077 var(--cvd-danger-hue));
+  --color-red-300: oklch(0.78 0.135 var(--cvd-danger-hue));
+  --color-red-400: oklch(0.711 0.216 var(--cvd-danger-hue));
+  --color-red-500: oklch(0.637 0.25 var(--cvd-danger-hue));
+  --color-red-600: oklch(0.497 0.25 var(--cvd-danger-hue));
+  --color-red-700: oklch(0.425 0.248 var(--cvd-danger-hue));
+  --color-red-800: oklch(0.364 0.21 var(--cvd-danger-hue));
+  --color-red-900: oklch(0.316 0.173 var(--cvd-danger-hue));
+  --color-red-950: oklch(0.178 0.115 var(--cvd-danger-hue));
+  --color-green-50: oklch(0.99 0.018 var(--cvd-success-hue));
+  --color-green-100: oklch(0.976 0.043 var(--cvd-success-hue));
+  --color-green-200: oklch(0.939 0.081 var(--cvd-success-hue));
+  --color-green-300: oklch(0.885 0.136 var(--cvd-success-hue));
+  --color-green-400: oklch(0.814 0.182 var(--cvd-success-hue));
+  --color-green-500: oklch(0.723 0.192 var(--cvd-success-hue));
+  --color-green-600: oklch(0.627 0.17 var(--cvd-success-hue));
+  --color-green-700: oklch(0.527 0.137 var(--cvd-success-hue));
+  --color-green-800: oklch(0.448 0.108 var(--cvd-success-hue));
+  --color-green-900: oklch(0.393 0.09 var(--cvd-success-hue));
+  --color-green-950: oklch(0.266 0.063 var(--cvd-success-hue));
+  --color-emerald-50: oklch(0.99 0.021 var(--cvd-success-hue));
+  --color-emerald-100: oklch(0.964 0.051 var(--cvd-success-hue));
+  --color-emerald-200: oklch(0.919 0.089 var(--cvd-success-hue));
+  --color-emerald-300: oklch(0.859 0.13 var(--cvd-success-hue));
+  --color-emerald-400: oklch(0.773 0.153 var(--cvd-success-hue));
+  --color-emerald-500: oklch(0.696 0.149 var(--cvd-success-hue));
+  --color-emerald-600: oklch(0.596 0.127 var(--cvd-success-hue));
+  --color-emerald-700: oklch(0.508 0.105 var(--cvd-success-hue));
+  --color-emerald-800: oklch(0.432 0.086 var(--cvd-success-hue));
+  --color-emerald-900: oklch(0.378 0.073 var(--cvd-success-hue));
+  --color-emerald-950: oklch(0.262 0.049 var(--cvd-success-hue));
+}
+}
