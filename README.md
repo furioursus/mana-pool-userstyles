@@ -39,6 +39,7 @@ Everything in `styles/` is generated; change `build.js` and rebuild. Rebuild aft
 - Each override skips an element that already has its own `dark:` class for that property, so Mana Pool's existing dark variants win.
 - Surfaces, text and borders run through `--mpd-*` custom properties at the top of the file, so the whole ramp can be tuned in one place.
 - Text in the brand color (`text-primary`, `.link-class`) uses `--mpd-link`, a lighter blue, because the brand blue is 3.4:1 on the dark surface. Buttons keep the brand blue.
+- Destructive buttons (`bg-destructive`) get a darker red and white text. Mana Pool's own dark token puts black text on red at 4.35:1; the override brings it to about 5.7:1.
 
 ## How the protanopia sheet works
 
@@ -70,6 +71,26 @@ Text below 4.5:1 contrast, counted on the live site on 2026-12-12, signed out, 1
 
 The 12 left on `/gradeyard` are the "New" badge, white on `bg-blue-500` at 3.68:1. It is the same in light mode, and a mid-tone the sheet leaves alone. No large light surface remained on any page.
 
+Signed in on a seller account, counted on 2026-12-13 with the dark userstyle alone (no class on `<html>`), same width.
+
+| Page | Text nodes | Light mode | With dark userstyle |
+|------|-----------:|-----------:|--------------------:|
+| `/settings/orders` | 470 | 0 | 0 |
+| `/settings/extra-mana` | 276 | 2 | 0 |
+| `/settings/referrals`, `/addresses`, `/refund_preferences`, `/saved_for_later` | 29–46 each | 0 | 0 |
+| `/profile/change-email`, `/username`, `/notifications`, `/lists` | 27–65 each | 0 | 0 |
+| `/profile/change-password` | 36 | 0 | 1 → 0 |
+| `/manapool-api`, `/daily` | 58, 28 | 0 | 0 |
+| `/seller` | 182 | 1 | 1 |
+| `/seller/orders` | 78 | 1 | 1 |
+| `/seller/inventory` | 265 | 2 | 1 |
+| `/seller/downloads`, `/integrations`, `/stats` | 67–91 each | 2–3 | 1 |
+| `/seller/payouts` | 464 | 16 | 1 |
+| `/seller/settings` | 73 | 3 | 2 → 1 |
+| `/lists/<id>` (a deck list) | 293 | 164 | 1 |
+
+The "1 → 0" and "2 → 1" rows are the destructive button before and after the override above; the "after" was re-measured on `/seller/settings`, and `/profile/change-password` uses the same `bg-destructive` button. The one left on seller pages is the header's to-do count, white on `bg-orange-500` at 2.8:1, the same in light mode. The account menu, the search autocomplete, the inventory Import/Export menu, and the protanopia userstyle on `/seller/orders`, `/payouts` and `/inventory` added nothing below 4.5:1.
+
 Simulated protanopia (Machado 2009, full severity), OKLab distance ×100 between pairs; under about 5 is hard to tell apart.
 
 | Pair, light mode | Now | With sheet |
@@ -87,7 +108,8 @@ The last three rows get worse: success moves toward NM's blue, and darker danger
 
 ## Not covered
 
-- Signed-in pages (seller dashboard, account, checkout), `/auth`, and a cart with items. Their utilities are in the generated sheet if they are in the shared CSS, but nothing was measured.
-- Hover, focus, open menus, dialogs and toasts. Rules are generated for the variants; none were measured. Toasts (Sonner) and the seller-directory map (MapLibre, light tiles) have their own stylesheets and are skipped.
+- Checkout, a cart with items, and order detail pages. The cart was empty on the test account.
+- Hover and focus states, modal dialogs and toasts. Toasts (Sonner) and the seller-directory map (MapLibre, light tiles) have their own stylesheets and are skipped.
+- `/library` is a separate site with its own stylesheets, outside both userstyles.
 - The protanopia numbers are a simulation, not a person's eyes, and in dark mode the gain is small: LP vs HP background goes 3.2 to 5.3, while LP vs NM text drops from 12.8 to 6.2.
-- Every red or green element found on the public pages carries a text label (LP, HP, "Free shipping", "Reset Filters"), so none relies on color alone. Pages behind sign-in were not checked for that.
+- Every red or green element found on the public pages carries a text label (LP, HP, "Free shipping", "Reset Filters"), so none relies on color alone. On seller pages, the inventory "vs. Low Price" column is red text with a + or − sign, so the sign carries it.

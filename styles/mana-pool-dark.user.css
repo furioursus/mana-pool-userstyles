@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name Mana Pool Dark
 @namespace furioursus.dev
-@version 0.1.0
+@version 0.1.1
 @description Dark mode for manapool.com
 @author Christopher Kennedy-Nuñez
 @homepageURL https://github.com/furioursus/mana-pool-userstyles
@@ -26,6 +26,8 @@
   --mpd-border-2: #2a374c;
   --mpd-border-3: #3b4a61;
   --mpd-border-strong: #94a3b8;
+  --destructive: 0 72.2% 45%;
+  --destructive-foreground: 0 0% 100%;
 }
 .dark\:border-amber-700 { border-color:var(--color-amber-700) }
 .dark\:border-amber-900 { border-color:var(--color-amber-900) }

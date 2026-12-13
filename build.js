@@ -31,7 +31,9 @@ const TOKENS = `  color-scheme: dark;
   --mpd-border-1: #1c2739;
   --mpd-border-2: #2a374c;
   --mpd-border-3: #3b4a61;
-  --mpd-border-strong: #94a3b8;`;
+  --mpd-border-strong: #94a3b8;
+  --destructive: 0 72.2% 45%;
+  --destructive-foreground: 0 0% 100%;`;
 
 // ---------- color math ----------
 
