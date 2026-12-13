@@ -7,6 +7,7 @@ Mana Pool is built with Tailwind CSS, a toolkit where each color is a small reus
 - A script (`build.js`) reads all of the site's CSS. It finds 943 lines that set a color and writes a dark replacement for the 488 that need one.
 - Where the site already has its own dark version of a rule, the site's version is used.
 - The dark colors are set as variables (`--mpd-*`) at the top of the file, so they can be adjusted in one place.
+- Background patterns drawn as inline SVG images, like the grid on `/seller-info`, are redrawn too. Each light line color is moved the same distance above the dark background as it was below white (in OKLCH lightness), so the pattern stays as faint as it is in light mode.
 
 **Colorblind mode** replaces Tailwind's green, emerald and red color variables (`--color-green-*`, `--color-emerald-*`, `--color-red-*`). Every part of the site that uses those colors changes with them.
 

@@ -1,6 +1,6 @@
 {
   "name": "mana-pool-userstyles",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "description": "Stylus userstyles for manapool.com: dark mode and a protanopia-friendly palette",
   "main": "build.js",

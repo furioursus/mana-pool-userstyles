@@ -363,7 +363,32 @@ function buildExtras(sheets, scope) {
   return [
     names.size ? `${scope} .prose:not(:where([class*="prose-invert"])) { ${prose}; --tw-prose-links: var(--mpd-link) }` : '',
     `${scope} svg#Layer_2 .cls-2 { fill: var(--mpd-text-1) }`,
+    ...svgPatterns(sheets, scope),
   ].filter(Boolean).join('\n');
+}
+
+const SURFACE_L = toOklch(hexToRgba('#0c1424')).L;
+
+function svgPatterns(sheets, scope) {
+  const out = [];
+  for (const r of sheets.flat()) {
+    const m = r.body.match(/background-image\s*:\s*url\((["']?)(data:image\/svg\+xml,[^)]*?)\1\)/);
+    if (!m) continue;
+    let svg = decodeURIComponent(m[2].slice(m[2].indexOf(',') + 1));
+    let changed = false;
+    svg = svg.replace(/(stroke|fill)=(['"])#([0-9a-f]{3,6})\2/gi, (all, attr, q, hex) => {
+      const c = toOklch(hexToRgba('#' + hex));
+      if (c.L < 0.85) return all;
+      changed = true;
+      return `${attr}=${q}${oklchToHex({ L: SURFACE_L + (1 - c.L), C: c.C, h: c.h })}${q}`;
+    });
+    if (!changed) continue;
+    const uri = 'data:image/svg+xml,' + encodeURIComponent(svg).replace(/'/g, '%27');
+    const rule = `${scope} ${r.selector} { background-image: url("${uri}") }`;
+    const at = r.at.filter((a) => !/^@layer/.test(a));
+    out.push(at.length ? `${at.join(' { ')} { ${rule} ${'}'.repeat(at.length)}` : rule);
+  }
+  return out;
 }
 
 function nativeDark(sheets) {
