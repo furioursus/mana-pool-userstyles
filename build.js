@@ -364,10 +364,22 @@ function buildExtras(sheets, scope) {
     names.size ? `${scope} .prose:not(:where([class*="prose-invert"])) { ${prose}; --tw-prose-links: var(--mpd-link) }` : '',
     `${scope} svg#Layer_2 .cls-2 { fill: var(--mpd-text-1) }`,
     ...svgPatterns(sheets, scope),
+    ...SELLER_CHART.map(([sel, decl]) => `${scope} .seller-page svg ${sel} { ${decl} }`),
   ].filter(Boolean).join('\n');
 }
 
-const SURFACE_L = toOklch(hexToRgba('#0c1424')).L;
+const SELLER_CHART = [
+  ['[fill="#eef2ff"]', 'fill: rgb(122 173 251 / 0.16)'],
+  ['[stroke="#233fb6"]', 'stroke: var(--mpd-link)'],
+  ['circle[fill="#233fb6"]', 'fill: var(--mpd-link); stroke: var(--mpd-surface-1)'],
+  ['rect[fill="white"]', 'fill: var(--mpd-surface-5)'],
+  ['circle[fill="white"]', 'fill: var(--mpd-surface-3)'],
+  ['line[stroke="#e2e8f0"]', 'stroke: var(--mpd-border-2)'],
+  ['text[fill="#64748b"]', 'fill: var(--mpd-text-3)'],
+  ['text[fill="#475569"]', 'fill: var(--mpd-text-2)'],
+];
+
+const SURFACE_L =toOklch(hexToRgba('#0c1424')).L;
 
 function svgPatterns(sheets, scope) {
   const out = [];

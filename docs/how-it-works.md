@@ -8,6 +8,7 @@ Mana Pool is built with Tailwind CSS, a toolkit where each color is a small reus
 - Where the site already has its own dark version of a rule, the site's version is used.
 - The dark colors are set as variables (`--mpd-*`) at the top of the file, so they can be adjusted in one place.
 - Background patterns drawn as inline SVG images, like the grid on `/seller-info`, are redrawn too. Each light line color is moved the same distance above the dark background as it was below white (in OKLCH lightness), so the pattern stays as faint as it is in light mode.
+- The two charts on `/seller-info` get their colors from the page's script, not its CSS, so the script can't see them. A short hand-written list (`SELLER_CHART` in `build.js`) darkens the area fill, gridlines, milestone circles and current-week bar, and lifts the line to the lighter link blue. It matches the chart's color attributes, so if Mana Pool changes those colors the list needs updating.
 
 **Colorblind mode** replaces Tailwind's green, emerald and red color variables (`--color-green-*`, `--color-emerald-*`, `--color-red-*`). Every part of the site that uses those colors changes with them.
 
