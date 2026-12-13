@@ -19,6 +19,7 @@ Two [Stylus](https://github.com/openstyles/stylus) userstyles for manapool.com, 
 |------|-----|
 | `styles/` | The userstyles, scoped to `:root` inside `@-moz-document domain("manapool.com")`. |
 | `build.js` | Generator, no dependencies. `npm run check` fetches the live CSS and reports; `npm run build` writes both userstyles. `node build.js --write --from=<dir>` reads saved CSS instead. |
+| `.github/social-preview.*` | The repo's social card, 1280×640. The PNG is rendered from the HTML with headless Chrome (`--headless=new --window-size=1280,640 --screenshot`) and uploaded by hand under Settings → General → Social preview. |
 
 Everything in `styles/` is generated; change `build.js` and rebuild. Rebuild after Mana Pool ships new utility classes, and bump `version` in `package.json` so the userstyle headers pick it up and Stylus offers the update through `@updateURL`.
 
