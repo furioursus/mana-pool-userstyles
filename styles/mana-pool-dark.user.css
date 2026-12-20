@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name Mana Pool Dark
 @namespace furioursus.dev
-@version 0.1.3
+@version 0.1.4
 @description Dark mode for manapool.com
 @author Christopher Kennedy-Nuñez
 @homepageURL https://github.com/furioursus/mana-pool-userstyles
@@ -139,6 +139,7 @@
 :root :before,
 :root ::backdrop,
 :root ::file-selector-button { border-color: var(--mpd-border-2) }
+:root input[type=checkbox] { color: var(--mpd-link) }
 :root input:where([type=text]),
 :root input:where(:not([type])),
 :root input:where([type=email]),
@@ -214,6 +215,7 @@
 :root .border-sky-200:not(:where([class*="dark:border-"])) { border-color: oklch(0.45 0.055 230.902) }
 :root .border-slate-100:not(:where([class*="dark:border-"])) { border-color: var(--mpd-border-1) }
 :root .border-slate-200:not(:where([class*="dark:border-"])) { border-color: var(--mpd-border-2) }
+:root .border-slate-200\/80:not(:where([class*="dark:border-"])) { border-color: color-mix(in srgb, var(--mpd-border-2) 80%, transparent) }
 :root .border-slate-300:not(:where([class*="dark:border-"])) { border-color: var(--mpd-border-3) }
 :root .border-slate-900:not(:where([class*="dark:border-"])) { border-color: var(--mpd-border-strong) }
 :root .border-teal-200:not(:where([class*="dark:border-"])) { border-color: oklch(0.45 0.093 180.426) }
@@ -264,6 +266,7 @@
 :root .bg-gray-50\/50:not(:where([class*="dark:bg-"])) { background-color: color-mix(in srgb, var(--mpd-surface-2) 50%, transparent) }
 :root .bg-gray-50\/60:not(:where([class*="dark:bg-"])) { background-color: color-mix(in srgb, var(--mpd-surface-2) 60%, transparent) }
 :root .bg-gray-50\/70:not(:where([class*="dark:bg-"])) { background-color: color-mix(in srgb, var(--mpd-surface-2) 70%, transparent) }
+:root .bg-gray-50\/75:not(:where([class*="dark:bg-"])) { background-color: color-mix(in srgb, var(--mpd-surface-2) 75%, transparent) }
 :root .bg-gray-50\/80:not(:where([class*="dark:bg-"])) { background-color: color-mix(in srgb, var(--mpd-surface-2) 80%, transparent) }
 :root .bg-gray-100:not(:where([class*="dark:bg-"])) { background-color: var(--mpd-surface-3) }
 :root .bg-gray-100\/30:not(:where([class*="dark:bg-"])) { background-color: color-mix(in srgb, var(--mpd-surface-3) 30%, transparent) }
@@ -316,6 +319,7 @@
 :root .bg-slate-300\/60:not(:where([class*="dark:bg-"])) { background-color: color-mix(in srgb, var(--mpd-surface-5) 60%, transparent) }
 :root .bg-stone-50:not(:where([class*="dark:bg-"])) { background-color: var(--mpd-surface-2) }
 :root .bg-teal-50:not(:where([class*="dark:bg-"])) { background-color: oklch(0.24 0.045 180.72) }
+:root .bg-teal-50\/60:not(:where([class*="dark:bg-"])) { background-color: oklch(0.24 0.045 180.72 / 0.6) }
 :root .bg-teal-100:not(:where([class*="dark:bg-"])) { background-color: oklch(0.27 0.06 180.801) }
 :root .bg-violet-50:not(:where([class*="dark:bg-"])) { background-color: oklch(0.24 0.045 293.756) }
 :root .bg-violet-50\/60:not(:where([class*="dark:bg-"])) { background-color: oklch(0.24 0.045 293.756 / 0.6) }
@@ -327,6 +331,7 @@
 :root .bg-white\/70:not(:where([class*="dark:bg-"])) { background-color: color-mix(in srgb, var(--mpd-surface-1) 70%, transparent) }
 :root .bg-white\/75:not(:where([class*="dark:bg-"])) { background-color: color-mix(in srgb, var(--mpd-surface-1) 75%, transparent) }
 :root .bg-white\/80:not(:where([class*="dark:bg-"])) { background-color: color-mix(in srgb, var(--mpd-surface-1) 80%, transparent) }
+:root .bg-white\/85:not(:where([class*="dark:bg-"])) { background-color: color-mix(in srgb, var(--mpd-surface-1) 85%, transparent) }
 :root .bg-white\/90:not(:where([class*="dark:bg-"])) { background-color: color-mix(in srgb, var(--mpd-surface-1) 90%, transparent) }
 :root .bg-white\/95:not(:where([class*="dark:bg-"])) { background-color: color-mix(in srgb, var(--mpd-surface-1) 95%, transparent) }
 :root .bg-yellow-50:not(:where([class*="dark:bg-"])) { background-color: oklch(0.24 0.045 102.212) }
@@ -365,7 +370,6 @@
 :root .link-class { color: var(--mpd-link) }
 :root .link-class:active { color: oklch(0.75 0.13 259.815) }
 :root .\!text-transparent { color: color-mix(in srgb, var(--mpd-text-1) 0%, transparent) !important }
-:root .text-\[\#00876d\]:not(:where([class*="dark:text-"])) { color: oklch(0.8 0.107 172.866) }
 :root .text-\[\#071108\]:not(:where([class*="dark:text-"])) { color: var(--mpd-text-1) }
 :root .text-\[\#232060\]:not(:where([class*="dark:text-"])) { color: oklch(0.86 0.11 279.175) }
 :root .text-amber-600:not(:where([class*="dark:text-"])) { color: oklch(0.75 0.13 58.318) }
@@ -416,6 +420,7 @@
 :root .text-pink-800:not(:where([class*="dark:text-"])) { color: oklch(0.8 0.13 3.815) }
 :root .text-primary:not(:where([class*="dark:text-"])) { color: var(--mpd-link) }
 :root .text-primary\!:not(:where([class*="dark:text-"])) { --primary: 216 94% 73% }
+:root .text-primary\/80:not(:where([class*="dark:text-"])) { color: var(--mpd-link) }
 :root .text-purple-500:not(:where([class*="dark:text-"])) { color: oklch(0.75 0.13 303.9) }
 :root .text-purple-600:not(:where([class*="dark:text-"])) { color: oklch(0.8 0.13 302.321) }
 :root .text-purple-700:not(:where([class*="dark:text-"])) { color: oklch(0.8 0.13 301.924) }
@@ -494,6 +499,7 @@
 :root .marker\:text-gray-500:not(:where([class*="dark:marker:text-"]))::-webkit-details-marker { color: var(--mpd-text-3) }
 :root .file\:bg-gray-100:not(:where([class*="dark:file:bg-"]))::file-selector-button { background-color: var(--mpd-surface-3) }
 :root .file\:text-gray-700:not(:where([class*="dark:file:text-"]))::file-selector-button { color: var(--mpd-text-2) }
+:root .target\:bg-teal-50:target:not(:where([class*="dark:target:bg-"])) { background-color: oklch(0.24 0.045 180.72) }
 :root .target\:ring-blue-300:target:not(:where([class*="dark:target:ring-"])) { --tw-ring-color: oklch(0.45 0.096 251.813) }
 :root .read-only\:bg-gray-50:read-only:not(:where([class*="dark:read-only:bg-"])) { background-color: var(--mpd-surface-2) }
 :root .read-only\:text-gray-500:read-only:not(:where([class*="dark:read-only:text-"])) { color: var(--mpd-text-3) }
@@ -514,6 +520,7 @@
 :root .hover\:bg-emerald-200:hover:not(:where([class*="dark:hover:bg-"])) { background-color: oklch(0.32 0.06 var(--cvd-success-hue, 164.15)) }
 :root .hover\:bg-gray-50:hover:not(:where([class*="dark:hover:bg-"])) { background-color: var(--mpd-surface-2) }
 :root .hover\:bg-gray-50\/70:hover:not(:where([class*="dark:hover:bg-"])) { background-color: color-mix(in srgb, var(--mpd-surface-2) 70%, transparent) }
+:root .hover\:bg-gray-50\/75:hover:not(:where([class*="dark:hover:bg-"])) { background-color: color-mix(in srgb, var(--mpd-surface-2) 75%, transparent) }
 :root .hover\:bg-gray-100:hover:not(:where([class*="dark:hover:bg-"])) { background-color: var(--mpd-surface-3) }
 :root .hover\:bg-gray-200:hover:not(:where([class*="dark:hover:bg-"])) { background-color: var(--mpd-surface-4) }
 :root .hover\:bg-gray-200\/70:hover:not(:where([class*="dark:hover:bg-"])) { background-color: color-mix(in srgb, var(--mpd-surface-4) 70%, transparent) }
@@ -559,8 +566,10 @@
 :root .hover\:text-gray-600:hover:not(:where([class*="dark:hover:text-"])) { color: var(--mpd-text-3) }
 :root .hover\:text-gray-700:hover:not(:where([class*="dark:hover:text-"])) { color: var(--mpd-text-2) }
 :root .hover\:text-gray-800:hover:not(:where([class*="dark:hover:text-"])),
-:root .hover\:text-gray-900:hover:not(:where([class*="dark:hover:text-"])) { color: var(--mpd-text-1) }
+:root .hover\:text-gray-900:hover:not(:where([class*="dark:hover:text-"])),
+:root .hover\:text-gray-950:hover:not(:where([class*="dark:hover:text-"])) { color: var(--mpd-text-1) }
 :root .hover\:text-green-700:hover:not(:where([class*="dark:hover:text-"])) { color: oklch(0.8 0.13 var(--cvd-success-hue, 150.069)) }
+:root .hover\:text-green-800:hover:not(:where([class*="dark:hover:text-"])) { color: oklch(0.86 0.108 var(--cvd-success-hue, 151.328)) }
 :root .hover\:text-green-900:hover:not(:where([class*="dark:hover:text-"])) { color: oklch(0.86 0.09 var(--cvd-success-hue, 152.535)) }
 :root .hover\:text-indigo-500:hover:not(:where([class*="dark:hover:text-"])) { color: oklch(0.75 0.13 277.117) }
 :root .hover\:text-indigo-600:hover:not(:where([class*="dark:hover:text-"])) { color: oklch(0.8 0.13 276.966) }
@@ -576,7 +585,6 @@
 :root .hover\:text-slate-900:hover:not(:where([class*="dark:hover:text-"])),
 :root .hover\:text-slate-950:hover:not(:where([class*="dark:hover:text-"])) { color: var(--mpd-text-1) }
 :root .hover\:text-violet-800:hover:not(:where([class*="dark:hover:text-"])) { color: oklch(0.86 0.13 292.759) }
-:root .hover\:text-yellow-700:hover:not(:where([class*="dark:hover:text-"])) { color: oklch(0.8 0.121 66.442) }
 :root .hover\:text-yellow-800:hover:not(:where([class*="dark:hover:text-"])) { color: oklch(0.8 0.103 61.907) }
 :root .hover\:text-yellow-900:hover:not(:where([class*="dark:hover:text-"])) { color: oklch(0.86 0.09 57.708) }
 :root .hover\:file\:bg-gray-200:hover:not(:where([class*="dark:hover:file:bg-"]))::file-selector-button { background-color: var(--mpd-surface-4) }
@@ -597,7 +605,9 @@
 :root .disabled\:bg-gray-50:disabled:not(:where([class*="dark:disabled:bg-"])) { background-color: var(--mpd-surface-2) }
 :root .disabled\:bg-gray-100:disabled:not(:where([class*="dark:disabled:bg-"])) { background-color: var(--mpd-surface-3) }
 :root .disabled\:text-gray-500:disabled:not(:where([class*="dark:disabled:text-"])) { color: var(--mpd-text-3) }
-:root .has-checked\:bg-blue-50:has(:checked):not(:where([class*="dark:has-checked:bg-"])),
+:root .has-checked\:bg-blue-50:has(:checked):not(:where([class*="dark:has-checked:bg-"])) { background-color: oklch(0.24 0.045 254.604) }
+:root .aria-pressed\:bg-white[aria-pressed=true]:not(:where([class*="dark:aria-pressed:bg-"])) { background-color: var(--mpd-surface-1) }
+:root .aria-pressed\:text-primary[aria-pressed=true]:not(:where([class*="dark:aria-pressed:text-"])) { color: var(--mpd-link) }
 :root .aria-\[current\]\:bg-blue-50[aria-current] { background-color: oklch(0.24 0.045 254.604) }
 :root .data-highlighted\:text-black[data-highlighted]:not(:where([class*="dark:data-highlighted:text-"])) { color: var(--mpd-text-1) }
 :root .data-highlighted\:text-red-700[data-highlighted]:not(:where([class*="dark:data-highlighted:text-"])) { color: oklch(0.8 0.13 var(--cvd-danger-hue, 27.518)) }
@@ -620,7 +630,7 @@
 :root .\[\&\+div\]\:border-gray-200+div { border-color: var(--mpd-border-2) }
 :root .\[\&\:\:-webkit-progress-bar\]\:bg-gray-100::-webkit-progress-bar { background-color: var(--mpd-surface-3) }
 :root .deckarea-container.svelte-1nqm4az { border-color: var(--mpd-border-3) }
-:root .deckarea-textarea.svelte-1nqm4az { color: color-mix(in srgb, var(--mpd-text-1) 1%, transparent) }
+:root .deckarea-textarea.svelte-1nqm4az { color: color-mix(in srgb, var(--mpd-text-1) 1%, transparent); caret-color: var(--mpd-text-1) }
 :root .deckarea-error.svelte-1nqm4az { color: oklch(0.75 0.13 var(--cvd-danger-hue, 25.331)) }
 :root .deckarea-quantity.svelte-1nqm4az { color: oklch(0.8 0.13 262.881) }
 :root .deckarea-name.svelte-1nqm4az { color: oklch(0.75 0.13 41.116) }
@@ -637,4 +647,5 @@
 :root .seller-page svg line[stroke="#e2e8f0"] { stroke: var(--mpd-border-2) }
 :root .seller-page svg text[fill="#64748b"] { fill: var(--mpd-text-3) }
 :root .seller-page svg text[fill="#475569"] { fill: var(--mpd-text-2) }
+:root :is(#cardNumber, #expirationDate, #cvc) iframe { filter: invert(1) hue-rotate(180deg) }
 }

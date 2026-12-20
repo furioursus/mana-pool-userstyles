@@ -6,7 +6,8 @@ const path = require('node:path');
 
 const ORIGIN = 'https://manapool.com';
 const ROUTES = ['', 'cards', 'browse_sealed', 'decks', 'unique-cards', 'auth', 'add-deck', 'cart', 'optimizer', 'seller-directory', 'seller-info', 'search-tips', 'gradeyard'];
-const SKIP_FILES = /^(355\.|Toaster\.)/;
+const SKIP_FILES = /^Toaster\./;
+const SKIP_CONTENT = /\.maplibregl-/;
 const VERSION = require('./package.json').version;
 const REPO = 'https://github.com/furioursus/mana-pool-userstyles';
 const RAW = 'https://raw.githubusercontent.com/furioursus/mana-pool-userstyles/main';
@@ -220,6 +221,7 @@ const KIND = {
   '--tw-ring-color': 'ring',
   '--tw-inset-ring-color': 'ring',
   '--tw-ring-offset-color': 'bg',
+  'caret-color': 'text',
 };
 
 function withAlpha(token, alpha) {
@@ -365,8 +367,14 @@ function buildExtras(sheets, scope) {
     `${scope} svg#Layer_2 .cls-2 { fill: var(--mpd-text-1) }`,
     ...svgPatterns(sheets, scope),
     ...SELLER_CHART.map(([sel, decl]) => `${scope} .seller-page svg ${sel} { ${decl} }`),
+    `${scope} :is(${STRIPE_FIELDS.join(', ')}) iframe { filter: invert(1) hue-rotate(180deg) }`,
   ].filter(Boolean).join('\n');
 }
+
+// Checkout's card fields are Stripe iframes from another origin, so no CSS reaches the text inside.
+// The page doesn't give Stripe a text color, so Stripe draws its default near-black on a transparent
+// frame. Inverting the frame from outside turns that light; hue-rotate puts hues back near where they were.
+const STRIPE_FIELDS = ['#cardNumber', '#expirationDate', '#cvc'];
 
 const SELLER_CHART = [
   ['[fill="#eef2ff"]', 'fill: rgb(122 173 251 / 0.16)'],
@@ -468,7 +476,7 @@ function readLocal(dir) {
 }
 
 async function load(from) {
-  const files = from ? readLocal(from) : await fetchSheets();
+  const files = (from ? readLocal(from) : await fetchSheets()).filter((f) => !SKIP_CONTENT.test(f.css));
   const sheets = files.map((f) => parse(f.css));
   return { files, sheets, theme: readTheme(sheets.flat()) };
 }
