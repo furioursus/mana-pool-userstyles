@@ -221,6 +221,7 @@ const KIND = {
   '--tw-ring-color': 'ring',
   '--tw-inset-ring-color': 'ring',
   '--tw-ring-offset-color': 'bg',
+  'caret-color': 'text',
 };
 
 function withAlpha(token, alpha) {

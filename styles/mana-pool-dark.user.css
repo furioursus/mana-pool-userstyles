@@ -630,7 +630,7 @@
 :root .\[\&\+div\]\:border-gray-200+div { border-color: var(--mpd-border-2) }
 :root .\[\&\:\:-webkit-progress-bar\]\:bg-gray-100::-webkit-progress-bar { background-color: var(--mpd-surface-3) }
 :root .deckarea-container.svelte-1nqm4az { border-color: var(--mpd-border-3) }
-:root .deckarea-textarea.svelte-1nqm4az { color: color-mix(in srgb, var(--mpd-text-1) 1%, transparent) }
+:root .deckarea-textarea.svelte-1nqm4az { color: color-mix(in srgb, var(--mpd-text-1) 1%, transparent); caret-color: var(--mpd-text-1) }
 :root .deckarea-error.svelte-1nqm4az { color: oklch(0.75 0.13 var(--cvd-danger-hue, 25.331)) }
 :root .deckarea-quantity.svelte-1nqm4az { color: oklch(0.8 0.13 262.881) }
 :root .deckarea-name.svelte-1nqm4az { color: oklch(0.75 0.13 41.116) }
