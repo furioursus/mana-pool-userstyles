@@ -6,7 +6,8 @@ const path = require('node:path');
 
 const ORIGIN = 'https://manapool.com';
 const ROUTES = ['', 'cards', 'browse_sealed', 'decks', 'unique-cards', 'auth', 'add-deck', 'cart', 'optimizer', 'seller-directory', 'seller-info', 'search-tips', 'gradeyard'];
-const SKIP_FILES = /^(355\.|Toaster\.)/;
+const SKIP_FILES = /^Toaster\./;
+const SKIP_CONTENT = /\.maplibregl-/;
 const VERSION = require('./package.json').version;
 const REPO = 'https://github.com/furioursus/mana-pool-userstyles';
 const RAW = 'https://raw.githubusercontent.com/furioursus/mana-pool-userstyles/main';
@@ -468,7 +469,7 @@ function readLocal(dir) {
 }
 
 async function load(from) {
-  const files = from ? readLocal(from) : await fetchSheets();
+  const files = (from ? readLocal(from) : await fetchSheets()).filter((f) => !SKIP_CONTENT.test(f.css));
   const sheets = files.map((f) => parse(f.css));
   return { files, sheets, theme: readTheme(sheets.flat()) };
 }
