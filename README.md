@@ -26,6 +26,7 @@ To check which styles are on, or to turn one off, click the Stylus icon in your 
 - Mana Pool's blue buttons, colored badges and card rarity colors stay the same.
 - Blue link text gets a little lighter so it is easier to read on the dark background.
 - Red "delete" style buttons get a darker red with white text, so the label is easier to read.
+- The card number, expiration date and CVC boxes at checkout get light text. Stripe, Mana Pool's payment company, draws those boxes, and a style can't change Stripe's colors directly, so the style flips the boxes' colors from the outside.
 
 **Colorblind mode (protanopia)**
 
@@ -36,7 +37,7 @@ To check which styles are on, or to turn one off, click the Stylus icon in your 
 
 ## Known gaps
 
-- Not tested yet: checkout, a cart with items in it, and order detail pages.
+- Not tested yet: most of checkout, a cart with items in it, and order detail pages. The card boxes were checked on a test page that copies Mana Pool's setup, not on the real checkout page.
 - Not checked: how buttons and links look when you point at them or tab to them, pop-up dialogs, and the small pop-up messages that appear after an action.
 - Those small pop-up messages and the map on the seller directory page use their own styles, so they stay light.
 - Mana Pool's card library at manapool.com/library is built as a separate site. These styles don't change it.
